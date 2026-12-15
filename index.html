@@ -13,6 +13,8 @@
   canvas{display:block}
   #title{position:fixed;top:22px;left:26px;z-index:5;user-select:none;color:#7fa3b0;font-size:13px;letter-spacing:3px;opacity:.5}
   #title b{display:block;color:#b8d4de;font-size:15px;font-weight:400;letter-spacing:6px;margin-bottom:3px}
+  #tozh{position:fixed;left:26px;bottom:22px;z-index:6;color:#54747f;text-decoration:none;font-size:11.5px;letter-spacing:1.8px;transition:color .2s,border-color .2s;border-bottom:1px dotted #23383f;padding-bottom:2px}
+  #tozh:hover{color:#c7e2ea;border-color:#4b7d8f}
   #ui{position:fixed;top:18px;right:22px;z-index:6;display:flex;gap:8px;user-select:none}
   #ui button{font-family:inherit;font-size:12px;letter-spacing:1px;cursor:pointer;background:rgba(10,18,24,.55);color:#7fa3b0;border:1px solid #24363f;padding:6px 10px;border-radius:6px;transition:all .15s}
   #ui button:hover{border-color:#4b7d8f;color:#c7e2ea}
@@ -27,10 +29,13 @@
   #start .row{display:flex;gap:14px;margin-top:10px}
   #start button{font-family:inherit;font-size:14px;letter-spacing:1px;cursor:pointer;background:transparent;color:#cfe5ec;border:1px solid #35505c;padding:12px 26px;border-radius:8px;transition:all .2s}
   #start button:hover{border-color:#7fb3c4;color:#fff;background:rgba(20,38,48,.6)}
+  #start p a{color:#8fd8ff;text-decoration:none;border-bottom:1px dotted #3d6b7d}
+  #start p a:hover{color:#d9f4ff;border-color:#8fd8ff}
 </style>
 </head>
 <body>
 <div id="title"><b>ИЗНУТРИ · СПИРАЛЬ</b>днк · ascii · 120s loop</div>
+<a id="tozh" href="mezhdu/">→ между словами</a>
 <div id="ui">
   <button data-res="1">1x</button>
   <button data-res="2" class="on">2x</button>
@@ -42,7 +47,7 @@
 <div id="bar"></div>
 <div id="start">
   <h1>СПИРАЛЬ</h1>
-  <p>цепочка собирается, рвётся, складывается в причудливые формы<br>и снова становится цепочкой. по кругу.<br>2 минуты · ascii · звук генерируется кодом.</p>
+  <p>цепочка собирается, рвётся, складывается в причудливые формы<br>и снова становится цепочкой. по кругу.<br>2 минуты · ascii · звук генерируется кодом.<br><br><a href="mezhdu/">или сразу в «между словами» →</a></p>
   <div class="row">
     <button id="bSound">смотреть со звуком</button>
     <button id="bMute">без звука</button>
