@@ -2,124 +2,159 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
 <title>ESP32: линейка чипов и платы — шпаргалка</title>
 <meta name="description" content="Какие бывают ESP32: чипы, модули, отладочные платы — характеристики и для чего используются.">
 <style>
   :root{
-    --bg:#0d1117; --bg2:#161b22; --bg3:#0b0f14;
-    --bd:#30363d; --bd2:#21262d;
+    --bg:#0d1117; --bg2:#11171f; --bg3:#0b0f14;
+    --bd:#2b333d; --bd2:#1e252e;
     --tx:#c9d1d9; --tx2:#8b949e; --tx0:#e6edf3;
-    --acc:#8fd8ff; --blue:#58a6ff; --green:#3fb950; --purple:#bc8cff; --amber:#d29922; --red:#ff7b72;
+    --acc:#8fd8ff; --blue:#58a6ff;
     color-scheme: dark;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0; background:radial-gradient(1100px 520px at 75% -10%, rgba(88,166,255,.12), transparent 60%), var(--bg);
+    margin:0; background:radial-gradient(900px 420px at 80% -8%, rgba(88,166,255,.13), transparent 60%), var(--bg);
     color:var(--tx); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
+    -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
   }
   a{color:var(--acc);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  [hidden]{display:none !important}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 max(16px, env(safe-area-inset-left))}
 
-  header{padding:26px 0 34px}
-  .back{display:inline-block;font:12px/1 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:#6e8f9c;border-bottom:1px dotted #23383f;padding-bottom:3px}
+  /* ---------- шапка ---------- */
+  header{padding:18px 0 22px}
+  .back{display:inline-block;font:11.5px/1 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:#6e8f9c;border-bottom:1px dotted #23383f;padding-bottom:3px}
   .back:hover{color:#c7e2ea;text-decoration:none;border-color:#4b7d8f}
-  .kicker{margin-top:38px;font:12px/1.2 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);opacity:.85}
-  h1{margin:14px 0 14px;font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.02em;font-weight:650;color:var(--tx0)}
+  .kicker{margin-top:26px;font:11px/1.2 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);opacity:.85}
+  h1{margin:10px 0 10px;font-size:clamp(27px,7.6vw,52px);line-height:1.04;letter-spacing:-.02em;font-weight:650;color:var(--tx0)}
   h1 em{font-style:normal;color:var(--acc)}
-  .lead{max-width:800px;margin:0;color:var(--tx2);font-size:16.5px}
+  .lead{max-width:760px;margin:0;color:var(--tx2);font-size:14.5px;line-height:1.55}
   .lead b{color:var(--tx);font-weight:600}
+  .nav{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;font:12px/1 ui-monospace,"SF Mono",Consolas,monospace;color:var(--acc);border:1px solid #243440;border-radius:999px;padding:8px 12px;background:rgba(20,30,40,.55)}
+  .nav a:hover{text-decoration:none;border-color:#3f6070;color:#d6f0fa}
+  @media (min-width:700px){ .kicker{margin-top:36px} header{padding:26px 0 30px} .lead{font-size:16px} }
 
-  .bar{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.87);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--bd2);border-bottom:1px solid var(--bd2)}
-  .bar-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 20px;max-width:1180px;margin:0 auto}
-  #q{flex:1 1 220px;min-width:180px;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;color:var(--tx0);padding:9px 12px;font:14px inherit;font-family:inherit;outline:none}
-  #q:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(88,166,255,.15)}
+  /* ---------- липкая панель поиска ---------- */
+  .bar{position:sticky;top:0;z-index:30;background:rgba(13,17,23,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--bd2);border-bottom:1px solid var(--bd2)}
+  .bar-in{max-width:1060px;margin:0 auto;padding:9px max(14px, env(safe-area-inset-left))}
+  .searchrow{display:flex;gap:8px;align-items:center}
+  #q{flex:1 1 auto;min-width:0;height:42px;font-size:16px;font-family:inherit;padding:0 12px;border-radius:10px;background:var(--bg3);border:1px solid var(--bd);color:var(--tx0);outline:none;-webkit-appearance:none;appearance:none}
+  #q:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(88,166,255,.16)}
   #q::placeholder{color:#6e7681}
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{cursor:pointer;font:12px/1 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.03em;color:var(--tx2);background:transparent;border:1px solid var(--bd);border-radius:999px;padding:7px 11px;transition:all .15s}
-  .chip:hover{color:var(--tx0);border-color:var(--blue)}
-  .chip.on{background:rgba(88,166,255,.16);color:#d6ecff;border-color:var(--blue)}
-  .stat{font:11px ui-monospace,"SF Mono",Consolas,monospace;color:#6e7681;letter-spacing:.04em;white-space:nowrap}
+  #stat{font:11px/1 ui-monospace,"SF Mono",Consolas,monospace;color:#6e7681;white-space:nowrap}
+  .chips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;height:34px;cursor:pointer;font:12.5px/1 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.02em;color:var(--tx2);background:transparent;border:1px solid var(--bd);border-radius:999px;padding:0 12px;transition:color .15s,border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+  .chip:active{transform:scale(.97)}
+  .chip.on{background:rgba(88,166,255,.18);color:#dbeeff;border-color:var(--blue)}
+  @media (hover:hover){ .chip:hover{color:var(--tx0);border-color:var(--blue)} }
 
-  section{padding:46px 0 8px}
-  .sec-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-bottom:8px}
-  .sec-num{font:12px ui-monospace,"SF Mono",Consolas,monospace;color:var(--acc);letter-spacing:.18em}
-  h2{margin:0;font-size:clamp(21px,3vw,29px);letter-spacing:-.01em;color:var(--tx0);font-weight:600}
-  .sub{color:var(--tx2);font-size:14px;margin:0 0 18px;max-width:860px}
+  /* ---------- секции ---------- */
+  section{padding:30px 0 4px;scroll-margin-top:118px}
+  .sec-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:6px}
+  .sec-num{font:11px ui-monospace,"SF Mono",Consolas,monospace;color:var(--acc);letter-spacing:.16em}
+  h2{margin:0;font-size:clamp(19px,5.2vw,27px);letter-spacing:-.01em;color:var(--tx0);font-weight:620;line-height:1.2}
+  .sec-sub{color:var(--tx2);font-size:13px;line-height:1.55;margin:0 0 14px;max-width:820px}
+  .sec-sub b{color:var(--tx);font-weight:600}
+  .src{margin-top:12px;color:#6e7681;font-size:12px;line-height:1.65}
+  .src a{color:#79b8e0}
 
-  .tw{border:1px solid var(--bd);border-radius:12px;overflow:auto;max-height:82vh;background:var(--bg3);box-shadow:0 12px 34px rgba(0,0,0,.25)}
-  table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;line-height:1.5;min-width:1120px}
-  th{position:sticky;top:0;z-index:3;background:#161b22;color:var(--tx2);font:600 10.5px/1.3 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:11px 12px;border-bottom:1px solid var(--bd);white-space:nowrap}
-  td{padding:11px 12px;border-bottom:1px solid var(--bd2);vertical-align:top}
-  tbody tr:last-child td{border-bottom:none}
-  tbody tr:hover td{background:#121922}
-  th:first-child,td:first-child{position:sticky;left:0;z-index:2;background:var(--bg3);border-right:1px solid var(--bd2);min-width:172px}
-  th:first-child{z-index:4;background:#161b22}
-  tbody tr:hover td:first-child{background:#121922}
-  .name{font-weight:650;color:var(--tx0);font-size:13.5px;line-height:1.3}
-  .name small{display:block;font-weight:400;color:var(--tx2);font:10.5px/1.4 ui-monospace,"SF Mono",Consolas,monospace;margin-top:3px}
-  .fam{display:inline-block;margin-top:6px;font:10px/1 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;padding:3px 6px;border-radius:4px;border:1px solid}
+  /* ---------- карточки ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr;gap:12px} section{padding-top:40px} }
+  .card{background:var(--bg2);border:1px solid #222a34;border-radius:14px;padding:14px 15px 13px;min-width:0}
+  @media (hover:hover){ .card:hover{border-color:#33414f} }
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card h3{margin:0;font-size:17.5px;color:var(--tx0);font-weight:650;line-height:1.25;letter-spacing:-.01em}
+  .card .sub{font:10.5px/1.4 ui-monospace,"SF Mono",Consolas,monospace;color:#7f8a97;margin-top:3px;letter-spacing:.02em}
+  .fam{flex:0 0 auto;font:10px/1 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;padding:4px 7px;border-radius:6px;border:1px solid;margin-top:2px}
   .fam.x{color:#e3b341;border-color:rgba(210,153,34,.45);background:rgba(210,153,34,.1)}
   .fam.s{color:#79c0ff;border-color:rgba(88,166,255,.45);background:rgba(88,166,255,.1)}
   .fam.c{color:#7ee787;border-color:rgba(63,185,80,.45);background:rgba(63,185,80,.1)}
   .fam.h{color:#d2a8ff;border-color:rgba(188,140,255,.45);background:rgba(188,140,255,.1)}
   .fam.p{color:#ffa198;border-color:rgba(255,123,114,.45);background:rgba(255,123,114,.1)}
   .fam.e{color:#9aa4af;border-color:rgba(139,148,158,.45);background:rgba(139,148,158,.1)}
-  .t{display:inline-block;font:11px/1.4 ui-monospace,"SF Mono",Consolas,monospace;padding:2px 6px;border-radius:5px;margin:0 3px 3px 0;border:1px solid var(--bd);color:var(--tx2);white-space:nowrap}
+  .price{flex:0 0 auto;font:600 12px/1 ui-monospace,"SF Mono",Consolas,monospace;color:var(--tx);background:var(--bg3);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;white-space:nowrap;margin-top:2px}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 0}
+  .t{display:inline-block;font:10.5px/1.35 ui-monospace,"SF Mono",Consolas,monospace;padding:3px 7px;border-radius:6px;border:1px solid var(--bd);color:var(--tx2);white-space:nowrap}
   .t.wifi{color:#56d4dd;border-color:rgba(86,212,221,.35);background:rgba(86,212,221,.08)}
   .t.wifi6{color:#79c0ff;border-color:rgba(88,166,255,.4);background:rgba(88,166,255,.1)}
   .t.bt{color:#d2a8ff;border-color:rgba(188,140,255,.4);background:rgba(188,140,255,.1)}
   .t.thr{color:#7ee787;border-color:rgba(63,185,80,.4);background:rgba(63,185,80,.1)}
   .t.no{color:#8b949e;border-color:var(--bd);background:rgba(139,148,158,.08)}
-  .t.usb{color:#f2cc60;border-color:rgba(210,153,34,.4);background:rgba(210,153,34,.1)}
-  .mono{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:11.5px;color:var(--tx2)}
-  .use{color:#b9c6d2}
-  .price{white-space:nowrap;color:var(--tx2);font:12px/1.4 ui-monospace,"SF Mono",Consolas,monospace}
+  .specs{margin:10px 0 0}
+  .specs>div{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--bd2)}
+  .specs dt{font:10px/1.6 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#6e7681;padding-top:1px}
+  .specs dd{margin:0;font-size:13px;line-height:1.5;color:var(--tx);min-width:0;overflow-wrap:anywhere}
+  .specs dd .dim{color:var(--tx2)}
+  .specs dd .mono{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:11.5px;color:var(--tx2)}
+  .use{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--bd2);font-size:13px;line-height:1.55;color:#b9c6d2}
+  .use .ul{display:block;font:10px/1.4 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6e7681;margin-bottom:3px}
+  .empty{margin:0;padding:22px 14px;text-align:center;color:var(--tx2);font-size:13px;border:1px dashed var(--bd);border-radius:12px}
+  .reset{cursor:pointer;font:12px ui-monospace,"SF Mono",Consolas,monospace;color:var(--acc);background:transparent;border:1px solid var(--bd);border-radius:999px;padding:6px 11px;margin-left:6px}
 
-  .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:12px;margin-top:6px}
-  .pick{background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;padding:16px 16px 14px;transition:border-color .15s, transform .15s}
-  .pick:hover{border-color:#3d5568;transform:translateY(-1px)}
-  .pick .when{font:10.5px ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--tx2)}
-  .pick .take{font-weight:650;color:var(--tx0);margin:7px 0 6px;font-size:15px;line-height:1.35}
+  /* ---------- что выбрать ---------- */
+  .picks{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:560px){ .picks{grid-template-columns:1fr 1fr} }
+  @media (min-width:940px){ .picks{grid-template-columns:1fr 1fr 1fr} }
+  .pick{background:var(--bg2);border:1px solid #222a34;border-radius:14px;padding:14px 15px 13px}
+  .pick .when{font:10px ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--tx2)}
+  .pick .take{font-weight:650;color:var(--tx0);margin:6px 0 5px;font-size:15.5px;line-height:1.3}
   .pick .take span{color:var(--acc);font-weight:600}
   .pick .why{color:var(--tx2);font-size:12.5px;line-height:1.5}
-  .warn{margin-top:12px;border:1px solid rgba(255,123,114,.35);background:rgba(255,123,114,.07);border-radius:12px;padding:13px 16px;color:#e6c3c0;font-size:13.5px}
+  .warn{margin-top:10px;border:1px solid rgba(255,123,114,.35);background:rgba(255,123,114,.07);border-radius:14px;padding:13px 15px;color:#e6c3c0;font-size:13px;line-height:1.55}
   .warn b{color:#ffa198}
 
-  .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 28px;margin-top:4px}
-  .gloss div{border-left:2px solid #23303c;padding:2px 0 2px 13px}
-  .gloss dt{font:600 12.5px ui-monospace,"SF Mono",Consolas,monospace;color:var(--tx0);margin-bottom:3px}
-  .gloss dd{margin:0;color:var(--tx2);font-size:13px;line-height:1.55}
+  /* ---------- словарь ---------- */
+  .acc{display:grid;grid-template-columns:1fr;gap:8px}
+  @media (min-width:760px){ .acc{grid-template-columns:1fr 1fr;align-items:start} }
+  details{background:var(--bg2);border:1px solid #222a34;border-radius:12px}
+  summary{cursor:pointer;list-style:none;padding:13px 14px;font:600 13px/1.3 ui-monospace,"SF Mono",Consolas,monospace;color:var(--tx0);display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;-webkit-tap-highlight-color:transparent}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';color:var(--acc);font-size:18px;line-height:1;flex:0 0 auto}
+  details[open] summary::after{content:'−'}
+  details .body{padding:0 14px 13px;color:var(--tx2);font-size:13px;line-height:1.55}
+  details .body .mono{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:11.5px;color:var(--tx)}
 
-  .src{margin-top:14px;color:#6e7681;font-size:12.5px;line-height:1.7}
-  footer{margin-top:52px;padding:24px 0 44px;border-top:1px solid var(--bd2);color:#6e7681;font-size:12.5px}
+  footer{margin-top:42px;padding:20px 0 max(34px, env(safe-area-inset-bottom));border-top:1px solid var(--bd2);color:#6e7681;font-size:12px;line-height:1.7}
   footer a{color:#8fd8ff}
-  .empty{padding:26px 16px;text-align:center;color:var(--tx2);font-size:13px}
-  @media (max-width:640px){
-    .kicker{margin-top:26px}
-    header{padding-bottom:22px}
-    .bar-in{padding:10px 14px}
-    .stat{width:100%}
-  }
+
+  #up{position:fixed;right:max(14px, env(safe-area-inset-right));bottom:max(14px, env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;background:#161b22;border:1px solid var(--bd);color:var(--acc);font-size:18px;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  #up.show{display:flex}
+  #up:hover{text-decoration:none;border-color:var(--blue)}
 </style>
 </head>
 <body>
+<a id="top"></a>
 
 <header>
   <div class="wrap">
     <a class="back" href="../">← tratsiaka.github.io</a>
     <div class="kicker">шпаргалка · декабрь 2026</div>
     <h1>ESP32: <em>что существует</em><br>и для чего берут</h1>
-    <p class="lead">ESP32 — семейство микроконтроллеров Espressif с Wi‑Fi и Bluetooth на борту, от <b>~250 ₽</b> за плату. Внутри семейства — десяток разных чипов: одни для дешёвых лампочек, другие для камер и нейросетей, третьи — для экранов и видео. Ниже: таблица по чипам, таблица по готовым платам с Ozon и шпаргалка «что выбрать».</p>
+    <p class="lead">ESP32 — семейство микроконтроллеров Espressif с <b>Wi‑Fi и Bluetooth</b>, от ~250 ₽ за плату. Внутри — десяток разных чипов: для дешёвых лампочек, для камер и нейросетей, для экранов и видео. Ниже — карточки чипов, готовых плат с Ozon и шпаргалка «что выбрать».</p>
+    <nav class="nav">
+      <a href="#socs">чипы</a>
+      <a href="#boards">платы</a>
+      <a href="#pick">что выбрать</a>
+      <a href="#gloss">словарь</a>
+    </nav>
   </div>
 </header>
 
 <div class="bar">
   <div class="bar-in">
-    <input id="q" type="search" placeholder="Поиск: камера, Thread, 5 ГГц, LoRa…" autocomplete="off">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Поиск: камера, Thread, 5 ГГц…" autocomplete="off" enterkeyhint="search">
+      <div id="stat"></div>
+    </div>
     <div class="chips" id="chips">
       <button class="chip on" data-tag="all">все</button>
       <button class="chip" data-tag="wifi6">Wi‑Fi 6</button>
@@ -130,312 +165,344 @@
       <button class="chip" data-tag="psram">PSRAM</button>
       <button class="chip" data-tag="ai">AI / HMI</button>
     </div>
-    <div class="stat" id="stat"></div>
   </div>
 </div>
 
 <main class="wrap">
 
+  <!-- ================= ЧИПЫ ================= -->
   <section id="socs">
     <div class="sec-head">
       <span class="sec-num">01</span>
       <h2>Линейка чипов: 13 семейств</h2>
     </div>
-    <p class="sub">Буква в имени — это назначение: <b>S</b> — производительность (ESP32-S3), <b>C</b> — цена/массовые IoT (C3, C6), <b>H</b> — энергоэффективность и 802.15.4 (H2, H4), <b>P</b> — мультимедиа (P4), <b>E</b> — радиосопроцессор (E22). Внутри одной серии чипы различаются только размером памяти и корпусом.</p>
-    <div class="tw">
-      <table id="t-soc">
-        <thead>
-          <tr>
-            <th>Чип / серия</th>
-            <th>Год</th>
-            <th>Процессор</th>
-            <th>Радио</th>
-            <th>USB</th>
-            <th>Память</th>
-            <th>GPIO</th>
-            <th>Изюминка</th>
-            <th>Для чего</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-row data-tags="wifi ble psram">
-            <td><div class="name">ESP32<small>WROOM-32 · WROVER · PICO</small></div><span class="fam x">КЛАССИКА</span></td>
-            <td>2016</td>
-            <td>Xtensa LX6 · 2 × 240 МГц<br><span class="mono">есть 1-ядерные</span></td>
-            <td><span class="t wifi">Wi‑Fi 4 · 2.4 ГГц</span><span class="t bt">BT 4.2 Classic + BLE</span></td>
-            <td><span class="t no">нет, нужен USB-UART</span></td>
-            <td>520 КБ SRAM<br><span class="mono">PSRAM до 8 МБ (WROVER)</span></td>
-            <td>34</td>
-            <td>2×12-бит АЦП (18 кан.), 2×8-бит ЦАП, CAN/TWAI, Ethernet MAC (RMII), Classic-BT-аудио</td>
-            <td class="use">Универсальный ветеран и чемпион по туториалам: умный дом, Wi‑Fi-датчики, аудио по Bluetooth. Для новых проектов Espressif советует S3/C3, но учиться на классике всё ещё норм.</td>
-          </tr>
-          <tr data-row data-tags="wifi usb psram">
-            <td><div class="name">ESP32-S2<small>ESP32-S2-WROOM · MINI</small></div><span class="fam s">S</span></td>
-            <td>2019</td>
-            <td>Xtensa LX7 · 1 × 240 МГц</td>
-            <td><span class="t wifi">Wi‑Fi 4 · 2.4 ГГц</span><span class="t no">без Bluetooth</span></td>
-            <td><span class="t usb">USB OTG FS</span></td>
-            <td>320 КБ SRAM<br><span class="mono">PSRAM до 2 МБ</span></td>
-            <td>43</td>
-            <td>2×13-бит АЦП (20 кан.), 2×8-бит ЦАП, LCD-интерфейс, DVP-камера</td>
-            <td class="use">Wi‑Fi без Bluetooth: USB-гаджеты (HID, CDC), дисплеи, защищённые датчики. Нишу почти целиком занял S3 — сегодня его берут разве что под старые проекты.</td>
-          </tr>
-          <tr data-row data-tags="wifi ble usb psram ai">
-            <td><div class="name">ESP32-S3<small>WROOM-1 · MINI-1 · PICO-1</small></div><span class="fam s">S</span></td>
-            <td>2021</td>
-            <td>Xtensa LX7 · 2 × 240 МГц<br><span class="mono">+ векторные AI-инструкции</span></td>
-            <td><span class="t wifi">Wi‑Fi 4 · 2.4 ГГц</span><span class="t bt">BLE 5</span></td>
-            <td><span class="t usb">USB OTG FS + Serial/JTAG</span></td>
-            <td>512 КБ SRAM<br><span class="mono">PSRAM 2–16 МБ</span></td>
-            <td>45</td>
-            <td>2×12-бит АЦП (20 кан.), 14 касаний, DVP-камера, LCD, CAN/TWAI</td>
-            <td class="use">Народный фаворит для «взрослых» поделок: камеры и AI (ESP-WHO, ESP-DL), экраны и HMI, USB-HID (клавиатура, геймпад), звук по I2S. Нужен экран или камера — это дефолт.</td>
-          </tr>
-          <tr data-row data-tags="wifi ble">
-            <td><div class="name">ESP32-C2<small>он же ESP8684</small></div><span class="fam c">C</span></td>
-            <td>2022</td>
-            <td>RISC-V · 1 × 120 МГц</td>
-            <td><span class="t wifi">Wi‑Fi 4 · 2.4 ГГц</span><span class="t bt">BLE 5</span></td>
-            <td><span class="t no">нет</span></td>
-            <td>272 КБ SRAM<br><span class="mono">без PSRAM</span></td>
-            <td>14</td>
-            <td>1×12-бит АЦП</td>
-            <td class="use">Самая дешёвая Wi‑Fi + BLE-микросхема Espressif: розетки, лампочки, простые датчики, где хватает 14 пинов. Экономия буквально на спичках.</td>
-          </tr>
-          <tr data-row data-tags="wifi ble usb">
-            <td><div class="name">ESP32-C3<small>C3-WROOM-02 · MINI-1</small></div><span class="fam c">C</span></td>
-            <td>2021</td>
-            <td>RISC-V · 1 × 160 МГц</td>
-            <td><span class="t wifi">Wi‑Fi 4 · 2.4 ГГц</span><span class="t bt">BLE 5</span></td>
-            <td><span class="t usb">USB Serial/JTAG</span></td>
-            <td>400 КБ SRAM<br><span class="mono">без PSRAM</span></td>
-            <td>22</td>
-            <td>1×12-бит АЦП (6 кан.), TWAI, RMT</td>
-            <td class="use">Рабочая лошадка дешёвого IoT: BLE-датчики, реле, Matter-лампы, замена ESP8266. SuperMini — самая массовая плата для мелких поделок.</td>
-          </tr>
-          <tr data-row data-tags="wifi6 ble thread usb psram">
-            <td><div class="name">ESP32-C5<small>C5-WROOM-1 · MINI-1</small></div><span class="fam c">C</span></td>
-            <td>2022</td>
-            <td>RISC-V · 1 × 240 МГц<br><span class="mono">+ LP-ядро</span></td>
-            <td><span class="t wifi6">Wi‑Fi 6 · 2.4 + 5 ГГц</span><span class="t bt">BLE 5</span><span class="t thr">802.15.4 · Thread/Zigbee</span></td>
-            <td><span class="t usb">USB Serial/JTAG</span></td>
-            <td>384 КБ SRAM<br><span class="mono">PSRAM до 8 МБ</span></td>
-            <td>29</td>
-            <td>1×12-бит АЦП, CAN FD</td>
-            <td class="use">Первый ESP32 с двухдиапазонным Wi‑Fi 6 (2.4 + 5 ГГц) и Thread/Zigbee в придачу: устройства в забитом 2.4-ГГц эфире, шлюзы, CAN FD.</td>
-          </tr>
-          <tr data-row data-tags="wifi6 ble thread usb">
-            <td><div class="name">ESP32-C6<small>C6-WROOM-1 · MINI-1</small></div><span class="fam c">C</span></td>
-            <td>2023</td>
-            <td>RISC-V · 1 × 160 МГц<br><span class="mono">+ LP-ядро 20 МГц</span></td>
-            <td><span class="t wifi6">Wi‑Fi 6 · 2.4 ГГц</span><span class="t bt">BLE 5.3</span><span class="t thr">802.15.4 · Thread/Zigbee</span></td>
-            <td><span class="t usb">USB Serial/JTAG</span></td>
-            <td>512 КБ SRAM<br><span class="mono">без PSRAM</span></td>
-            <td>30</td>
-            <td>1×12-бит АЦП (7 кан.), TWAI</td>
-            <td class="use">Король Thread/Zigbee: Matter-устройства, Zigbee-шлюзы, Thread border router (мост Thread ↔ Wi‑Fi). Главный чип для умного дома.</td>
-          </tr>
-          <tr data-row data-tags="wifi6 ble usb psram">
-            <td><div class="name">ESP32-C61<small>C61-WROOM-1 · MINI-1</small></div><span class="fam c">C</span></td>
-            <td>2025</td>
-            <td>RISC-V · 1 × 160 МГц</td>
-            <td><span class="t wifi6">Wi‑Fi 6 · 2.4 ГГц</span><span class="t bt">BLE 5</span><span class="t no">без 802.15.4</span></td>
-            <td><span class="t usb">USB Serial/JTAG</span></td>
-            <td>320 КБ SRAM<br><span class="mono">PSRAM 2–8 МБ</span></td>
-            <td>30</td>
-            <td>1×12-бит АЦП</td>
-            <td class="use">Удешевлённый Wi‑Fi 6 без Thread/Zigbee: массовые Wi‑Fi-устройства с экранами и датчиками, где нужна PSRAM, но не нужен умный дом-меш.</td>
-          </tr>
-          <tr data-row data-tags="ble thread usb">
-            <td><div class="name">ESP32-H2<small>H2-MINI-1</small></div><span class="fam h">H</span></td>
-            <td>2023</td>
-            <td>RISC-V · 1 × 96 МГц</td>
-            <td><span class="t no">без Wi‑Fi</span><span class="t bt">BLE 5.3</span><span class="t thr">802.15.4 · Thread/Zigbee</span></td>
-            <td><span class="t usb">USB Serial/JTAG</span></td>
-            <td>320 КБ SRAM<br><span class="mono">без PSRAM</span></td>
-            <td>19</td>
-            <td>1×12-бит АЦП, RTC, low-power</td>
-            <td class="use">Малопотребляющие Zigbee/Thread-датчики и BLE-маячки, Matter-over-Thread. Сам в интернет не ходит — нужен шлюз.</td>
-          </tr>
-          <tr data-row data-tags="ble thread usb">
-            <td><div class="name">ESP32-H4<small>сэмплы с 2026</small></div><span class="fam h">H</span></td>
-            <td>2024</td>
-            <td>RISC-V · 2 × 96 МГц</td>
-            <td><span class="t no">без Wi‑Fi</span><span class="t bt">BLE 5.4 · LE Audio</span><span class="t thr">802.15.4 · Thread/Zigbee</span></td>
-            <td><span class="t usb">USB OTG</span></td>
-            <td>384 КБ SRAM<br><span class="mono">внешняя PSRAM</span></td>
-            <td>40</td>
-            <td>15 касаний, MCPWM, TWAI</td>
-            <td class="use">Новинка для носимого: BLE-аудио (наушники, слуховые аппараты), медицинские датчики, сенсорные панели, жизнь от одной банки месяцами.</td>
-          </tr>
-          <tr data-row data-tags="usb psram ai">
-            <td><div class="name">ESP32-P4<small>ESP32-P4NRW16/32</small></div><span class="fam p">P</span></td>
-            <td>2023<span class="mono"> → 2025</span></td>
-            <td>RISC-V · 2 × 400 МГц<br><span class="mono">+ LP-ядро</span></td>
-            <td><span class="t no">без радио — Wi‑Fi/BT через компаньона</span></td>
-            <td><span class="t usb">USB 2.0 HS OTG + FS + Serial/JTAG</span></td>
-            <td>768 КБ SRAM<br><span class="mono">PSRAM 16/32 МБ в корпусе</span></td>
-            <td>55</td>
-            <td>MIPI-DSI дисплей, MIPI-CSI камера, H.264-энкодер, JPEG, 2D-ускоритель PPA, Ethernet MAC</td>
-            <td class="use">Мультимедиа-монстр без радио: большие дисплеи, камеры высокого разрешения, видео, промышленные панели, роботы. Для простых поделок избыточен.</td>
-          </tr>
-          <tr data-row data-tags="wifi6 ble thread usb psram ai">
-            <td><div class="name">ESP32-S31<small>S31-WROOM-1</small></div><span class="fam s">S</span></td>
-            <td>2026</td>
-            <td>RISC-V · 2 × 320 МГц<br><span class="mono">128-бит SIMD + LP-ядро</span></td>
-            <td><span class="t wifi6">Wi‑Fi 6 · 2.4 ГГц</span><span class="t bt">BT 5.4 Classic + LE Audio</span><span class="t thr">802.15.4 · Thread/Zigbee</span></td>
-            <td><span class="t usb">USB OTG HS</span></td>
-            <td>512 КБ SRAM<br><span class="mono">PSRAM 16/32 МБ</span></td>
-            <td>60<span class="mono"> · 54 у модуля</span></td>
-            <td>Gigabit Ethernet, DVP-камера, LCD 8–24 бит, JPEG/PPA, 14 касаний</td>
-            <td class="use">Топ-чип и «всё в одном»: хабы умного дома, смарт-колонки, голосовые ассистенты, edge-AI, HMI. В серии с июля 2026 — софт ещё догоняет железо.</td>
-          </tr>
-          <tr data-row data-tags="wifi6 ble">
-            <td><div class="name">ESP32-E22<small>радио-сопроцессор, не MCU</small></div><span class="fam e">E</span></td>
-            <td>2026</td>
-            <td>2 × RISC-V<br><span class="mono">для протоколов радио</span></td>
-            <td><span class="t wifi6">Wi‑Fi 6E · 2.4 / 5 / 6 ГГц</span><span class="t bt">BT Classic + BLE 5.4</span></td>
-            <td><span class="t no">к хосту: PCIe 2.1 / SDIO 3.0</span></td>
-            <td><span class="mono">—</span></td>
-            <td><span class="mono">—</span></td>
-            <td>до 2.4 Гбит/с, 2×2 MU-MIMO, 160 МГц</td>
-            <td class="use">Не самостоятельный микроконтроллер, а Wi‑Fi/BT-сопроцессор для чужих мозгов: ноутбуки, планшеты, VR/AR, ТВ-боксы, хабы. В поделки не берут.</td>
-          </tr>
-        </tbody>
-      </table>
+    <p class="sec-sub">Буква в имени — назначение: <b>S</b> — производительность (S3), <b>C</b> — цена и массовые IoT (C3, C6), <b>H</b> — энергоэффективность и 802.15.4 (H2, H4), <b>P</b> — мультимедиа (P4), <b>E</b> — радиосопроцессор (E22).</p>
+    <div class="grid" id="g-soc">
+
+      <article class="card" data-tags="wifi ble psram">
+        <div class="card-top"><div><h3>ESP32</h3><div class="sub">WROOM-32 · WROVER · PICO · 2016</div></div><span class="fam x">классика</span></div>
+        <div class="tags"><span class="t wifi">Wi‑Fi 4 · 2.4 ГГц</span><span class="t bt">BT 4.2 Classic + BLE</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>Xtensa LX6 · 2 × 240 МГц <span class="dim">(есть 1‑ядерные)</span></dd></div>
+          <div><dt>USB</dt><dd>нет, нужен USB‑UART</dd></div>
+          <div><dt>память</dt><dd>520 КБ SRAM · PSRAM до 8 МБ (WROVER)</dd></div>
+          <div><dt>GPIO</dt><dd>34</dd></div>
+          <div><dt>изюминка</dt><dd>2×12‑бит АЦП (18 кан.), 2×8‑бит ЦАП, CAN/TWAI, Ethernet MAC (RMII), Classic‑BT‑аудио</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Универсальный ветеран и чемпион по туториалам: умный дом, Wi‑Fi‑датчики, аудио по Bluetooth. Для новых проектов Espressif советует S3/C3, но учиться на классике всё ещё норм.</p>
+      </article>
+
+      <article class="card" data-tags="wifi usb psram">
+        <div class="card-top"><div><h3>ESP32-S2</h3><div class="sub">ESP32-S2-WROOM · MINI · 2019</div></div><span class="fam s">S</span></div>
+        <div class="tags"><span class="t wifi">Wi‑Fi 4 · 2.4 ГГц</span><span class="t no">без Bluetooth</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>Xtensa LX7 · 1 × 240 МГц</dd></div>
+          <div><dt>USB</dt><dd>USB OTG FS</dd></div>
+          <div><dt>память</dt><dd>320 КБ SRAM · PSRAM до 2 МБ</dd></div>
+          <div><dt>GPIO</dt><dd>43</dd></div>
+          <div><dt>изюминка</dt><dd>2×13‑бит АЦП (20 кан.), 2×8‑бит ЦАП, LCD‑интерфейс, DVP‑камера</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Wi‑Fi без Bluetooth: USB‑гаджеты (HID, CDC), дисплеи, защищённые датчики. Нишу почти целиком занял S3 — сегодня его берут разве что под старые проекты.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble usb psram ai">
+        <div class="card-top"><div><h3>ESP32-S3</h3><div class="sub">WROOM-1 · MINI-1 · PICO-1 · 2021</div></div><span class="fam s">S</span></div>
+        <div class="tags"><span class="t wifi">Wi‑Fi 4 · 2.4 ГГц</span><span class="t bt">BLE 5</span><span class="t usb">USB OTG + Serial/JTAG</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>Xtensa LX7 · 2 × 240 МГц <span class="dim">+ векторные AI‑инструкции</span></dd></div>
+          <div><dt>USB</dt><dd>USB OTG FS + USB Serial/JTAG</dd></div>
+          <div><dt>память</dt><dd>512 КБ SRAM · PSRAM 2–16 МБ</dd></div>
+          <div><dt>GPIO</dt><dd>45</dd></div>
+          <div><dt>изюминка</dt><dd>2×12‑бит АЦП (20 кан.), 14 касаний, DVP‑камера, LCD, CAN/TWAI</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Народный фаворит для «взрослых» поделок: камеры и AI (ESP‑WHO, ESP‑DL), экраны и HMI, USB‑HID (клавиатура, геймпад), звук по I2S. Нужен экран или камера — это дефолт.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble">
+        <div class="card-top"><div><h3>ESP32-C2</h3><div class="sub">он же ESP8684 · 2022</div></div><span class="fam c">C</span></div>
+        <div class="tags"><span class="t wifi">Wi‑Fi 4 · 2.4 ГГц</span><span class="t bt">BLE 5</span><span class="t no">без USB</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>RISC‑V · 1 × 120 МГц</dd></div>
+          <div><dt>USB</dt><dd>нет</dd></div>
+          <div><dt>память</dt><dd>272 КБ SRAM · без PSRAM</dd></div>
+          <div><dt>GPIO</dt><dd>14</dd></div>
+          <div><dt>изюминка</dt><dd>1×12‑бит АЦП</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Самая дешёвая Wi‑Fi + BLE‑микросхема Espressif: розетки, лампочки, простые датчики, где хватает 14 пинов. Экономия буквально на спичках.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble usb">
+        <div class="card-top"><div><h3>ESP32-C3</h3><div class="sub">C3-WROOM-02 · MINI-1 · 2021</div></div><span class="fam c">C</span></div>
+        <div class="tags"><span class="t wifi">Wi‑Fi 4 · 2.4 ГГц</span><span class="t bt">BLE 5</span><span class="t usb">USB Serial/JTAG</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>RISC‑V · 1 × 160 МГц</dd></div>
+          <div><dt>USB</dt><dd>USB Serial/JTAG</dd></div>
+          <div><dt>память</dt><dd>400 КБ SRAM · без PSRAM</dd></div>
+          <div><dt>GPIO</dt><dd>22</dd></div>
+          <div><dt>изюминка</dt><dd>1×12‑бит АЦП (6 кан.), TWAI, RMT</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Рабочая лошадка дешёвого IoT: BLE‑датчики, реле, Matter‑лампы, замена ESP8266. SuperMini — самая массовая плата для мелких поделок.</p>
+      </article>
+
+      <article class="card" data-tags="wifi6 ble thread usb psram">
+        <div class="card-top"><div><h3>ESP32-C5</h3><div class="sub">C5-WROOM-1 · MINI-1 · 2022</div></div><span class="fam c">C</span></div>
+        <div class="tags"><span class="t wifi6">Wi‑Fi 6 · 2.4 + 5 ГГц</span><span class="t bt">BLE 5</span><span class="t thr">802.15.4 · Thread/Zigbee</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>RISC‑V · 1 × 240 МГц <span class="dim">+ LP‑ядро</span></dd></div>
+          <div><dt>USB</dt><dd>USB Serial/JTAG</dd></div>
+          <div><dt>память</dt><dd>384 КБ SRAM · PSRAM до 8 МБ</dd></div>
+          <div><dt>GPIO</dt><dd>29</dd></div>
+          <div><dt>изюминка</dt><dd>1×12‑бит АЦП, CAN FD</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Первый ESP32 с двухдиапазонным Wi‑Fi 6 (2.4 + 5 ГГц) и Thread/Zigbee в придачу: устройства в забитом 2.4‑ГГц эфире, шлюзы, CAN FD.</p>
+      </article>
+
+      <article class="card" data-tags="wifi6 ble thread usb">
+        <div class="card-top"><div><h3>ESP32-C6</h3><div class="sub">C6-WROOM-1 · MINI-1 · 2023</div></div><span class="fam c">C</span></div>
+        <div class="tags"><span class="t wifi6">Wi‑Fi 6 · 2.4 ГГц</span><span class="t bt">BLE 5.3</span><span class="t thr">802.15.4 · Thread/Zigbee</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>RISC‑V · 1 × 160 МГц <span class="dim">+ LP‑ядро 20 МГц</span></dd></div>
+          <div><dt>USB</dt><dd>USB Serial/JTAG</dd></div>
+          <div><dt>память</dt><dd>512 КБ SRAM · без PSRAM</dd></div>
+          <div><dt>GPIO</dt><dd>30</dd></div>
+          <div><dt>изюминка</dt><dd>1×12‑бит АЦП (7 кан.), TWAI</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Король Thread/Zigbee: Matter‑устройства, Zigbee‑шлюзы, Thread border router (мост Thread ↔ Wi‑Fi). Главный чип для умного дома.</p>
+      </article>
+
+      <article class="card" data-tags="wifi6 ble usb psram">
+        <div class="card-top"><div><h3>ESP32-C61</h3><div class="sub">C61-WROOM-1 · MINI-1 · 2025</div></div><span class="fam c">C</span></div>
+        <div class="tags"><span class="t wifi6">Wi‑Fi 6 · 2.4 ГГц</span><span class="t bt">BLE 5</span><span class="t no">без 802.15.4</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>RISC‑V · 1 × 160 МГц</dd></div>
+          <div><dt>USB</dt><dd>USB Serial/JTAG</dd></div>
+          <div><dt>память</dt><dd>320 КБ SRAM · PSRAM 2–8 МБ</dd></div>
+          <div><dt>GPIO</dt><dd>30</dd></div>
+          <div><dt>изюминка</dt><dd>1×12‑бит АЦП</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Удешевлённый Wi‑Fi 6 без Thread/Zigbee: массовые Wi‑Fi‑устройства с экранами и датчиками, где нужна PSRAM, но не нужен умный дом‑меш.</p>
+      </article>
+
+      <article class="card" data-tags="ble thread usb">
+        <div class="card-top"><div><h3>ESP32-H2</h3><div class="sub">H2-MINI-1 · 2023</div></div><span class="fam h">H</span></div>
+        <div class="tags"><span class="t no">без Wi‑Fi</span><span class="t bt">BLE 5.3</span><span class="t thr">802.15.4 · Thread/Zigbee</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>RISC‑V · 1 × 96 МГц</dd></div>
+          <div><dt>USB</dt><dd>USB Serial/JTAG</dd></div>
+          <div><dt>память</dt><dd>320 КБ SRAM · без PSRAM</dd></div>
+          <div><dt>GPIO</dt><dd>19</dd></div>
+          <div><dt>изюминка</dt><dd>1×12‑бит АЦП, RTC, low‑power</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Малопотребляющие Zigbee/Thread‑датчики и BLE‑маячки, Matter‑over‑Thread. Сам в интернет не ходит — нужен шлюз.</p>
+      </article>
+
+      <article class="card" data-tags="ble thread usb">
+        <div class="card-top"><div><h3>ESP32-H4</h3><div class="sub">сэмплы с 2026 · 2024</div></div><span class="fam h">H</span></div>
+        <div class="tags"><span class="t no">без Wi‑Fi</span><span class="t bt">BLE 5.4 · LE Audio</span><span class="t thr">802.15.4 · Thread/Zigbee</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>RISC‑V · 2 × 96 МГц</dd></div>
+          <div><dt>USB</dt><dd>USB OTG</dd></div>
+          <div><dt>память</dt><dd>384 КБ SRAM · внешняя PSRAM</dd></div>
+          <div><dt>GPIO</dt><dd>40</dd></div>
+          <div><dt>изюминка</dt><dd>15 касаний, MCPWM, TWAI</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Новинка для носимого: BLE‑аудио (наушники, слуховые аппараты), медицинские датчики, сенсорные панели, жизнь от одной банки месяцами.</p>
+      </article>
+
+      <article class="card" data-tags="usb psram ai">
+        <div class="card-top"><div><h3>ESP32-P4</h3><div class="sub">ESP32-P4NRW16/32 · 2023 → 2025</div></div><span class="fam p">P</span></div>
+        <div class="tags"><span class="t no">без радио — Wi‑Fi/BT через компаньона</span><span class="t usb">USB 2.0 HS OTG + FS</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>RISC‑V · 2 × 400 МГц <span class="dim">+ LP‑ядро</span></dd></div>
+          <div><dt>USB</dt><dd>USB 2.0 HS OTG + FS + Serial/JTAG</dd></div>
+          <div><dt>память</dt><dd>768 КБ SRAM · PSRAM 16/32 МБ в корпусе</dd></div>
+          <div><dt>GPIO</dt><dd>55</dd></div>
+          <div><dt>изюминка</dt><dd>MIPI‑DSI дисплей, MIPI‑CSI камера, H.264‑энкодер, JPEG, 2D‑ускоритель PPA, Ethernet MAC</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Мультимедиа‑монстр без радио: большие дисплеи, камеры высокого разрешения, видео, промышленные панели, роботы. Для простых поделок избыточен.</p>
+      </article>
+
+      <article class="card" data-tags="wifi6 ble thread usb psram ai">
+        <div class="card-top"><div><h3>ESP32-S31</h3><div class="sub">S31-WROOM-1 · 2026</div></div><span class="fam s">S</span></div>
+        <div class="tags"><span class="t wifi6">Wi‑Fi 6 · 2.4 ГГц</span><span class="t bt">BT 5.4 Classic + LE Audio</span><span class="t thr">802.15.4 · Thread/Zigbee</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>RISC‑V · 2 × 320 МГц <span class="dim">128‑бит SIMD + LP‑ядро</span></dd></div>
+          <div><dt>USB</dt><dd>USB OTG HS</dd></div>
+          <div><dt>память</dt><dd>512 КБ SRAM · PSRAM 16/32 МБ</dd></div>
+          <div><dt>GPIO</dt><dd>60 <span class="dim">· 54 у модуля</span></dd></div>
+          <div><dt>изюминка</dt><dd>Gigabit Ethernet, DVP‑камера, LCD 8–24 бит, JPEG/PPA, 14 касаний</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Топ‑чип и «всё в одном»: хабы умного дома, смарт‑колонки, голосовые ассистенты, edge‑AI, HMI. В серии с июля 2026 — софт ещё догоняет железо.</p>
+      </article>
+
+      <article class="card" data-tags="wifi6 ble">
+        <div class="card-top"><div><h3>ESP32-E22</h3><div class="sub">радио‑сопроцессор, не MCU · 2026</div></div><span class="fam e">E</span></div>
+        <div class="tags"><span class="t wifi6">Wi‑Fi 6E · 2.4 / 5 / 6 ГГц</span><span class="t bt">BT Classic + BLE 5.4</span></div>
+        <dl class="specs">
+          <div><dt>процессор</dt><dd>2 × RISC‑V <span class="dim">для протоколов радио</span></dd></div>
+          <div><dt>к хосту</dt><dd>PCIe 2.1 / SDIO 3.0</dd></div>
+          <div><dt>память</dt><dd>—</dd></div>
+          <div><dt>GPIO</dt><dd>—</dd></div>
+          <div><dt>изюминка</dt><dd>до 2.4 Гбит/с, 2×2 MU‑MIMO, 160 МГц</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Не самостоятельный микроконтроллер, а Wi‑Fi/BT‑сопроцессор для чужих мозгов: ноутбуки, планшеты, VR/AR, ТВ‑боксы, хабы. В поделки не берут.</p>
+      </article>
+
     </div>
-    <p class="src">Аббревиатуры: <b>BLE</b> — Bluetooth Low Energy; <b>802.15.4</b> — радиопротокол, на котором работают Thread и Zigbee; <b>PSRAM</b> — внешняя «оперативка» для буферов камер и экранов; <b>OTG</b> — плата может прикинуться USB-устройством.</p>
+    <p class="empty" hidden>Ничего не нашлось. <button class="reset">Сбросить</button></p>
+    <p class="src">Аббревиатуры: <b>BLE</b> — Bluetooth Low Energy; <b>802.15.4</b> — радиопротокол, на котором работают Thread и Zigbee; <b>PSRAM</b> — внешняя «оперативка» для буферов камер и экранов; <b>OTG</b> — плата может прикинуться USB‑устройством.</p>
   </section>
 
+  <!-- ================= ПЛАТЫ ================= -->
   <section id="boards">
     <div class="sec-head">
       <span class="sec-num">02</span>
       <h2>Готовые платы: что реально продают</h2>
     </div>
-    <p class="sub">Чип сам по себе не подключишь — нужен модуль (чип + флешка + антенна) и отладочная плата (USB, кнопки, стабилизатор). Вот что встречается на Ozon и Ali. Цены — ориентир на декабрь 2026, плавают.</p>
-    <div class="tw">
-      <table id="t-board">
-        <thead>
-          <tr>
-            <th>Плата</th>
-            <th>Чип</th>
-            <th>Что на борту</th>
-            <th>Для чего</th>
-            <th>Цена ≈</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-row data-tags="wifi ble">
-            <td><div class="name">ESP32 DevKitC<small>38 pin · USB-C · клон DevKitC V4</small></div></td>
-            <td>ESP32-WROOM-32E</td>
-            <td>USB-C, USB-UART (CH340/CP2102), кнопки EN и BOOT, LDO 5→3.3 В, 2 светодиода</td>
-            <td class="use">Старт №1: под неё написаны почти все уроки. Макетка, датчики, реле — всё на ней.</td>
-            <td class="price">450–800 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble">
-            <td><div class="name">ESP32 NodeMCU-32S<small>30 pin · DevKit V1</small></div></td>
-            <td>ESP32-WROOM-32</td>
-            <td>USB-C или micro-USB (зависит от лота), USB-UART, кнопки</td>
-            <td class="use">То же, но дешевле и на 8 пинов меньше. Норм для простых поделок.</td>
-            <td class="price">350–550 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble usb">
-            <td><div class="name">ESP32-C3 SuperMini<small>22 × 18 мм</small></div></td>
-            <td>ESP32-C3</td>
-            <td>USB-C, керамическая антенна, 4 МБ flash, 2×8 пинов</td>
-            <td class="use">Крошка для BLE-датчиков, лампочек, Matter-выключателей. Дёшево и мелко.</td>
-            <td class="price">250–450 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi6 ble thread usb">
-            <td><div class="name">ESP32-C6 DevKitC-1<small>и SuperMini C6</small></div></td>
-            <td>ESP32-C6</td>
-            <td>USB-C, 4–8 МБ flash, гребёнки</td>
-            <td class="use">Умный дом на Thread/Zigbee/Matter: шлюзы, датчики, border router.</td>
-            <td class="price">600–1100 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble usb psram ai">
-            <td><div class="name">ESP32-S3-DevKitC-1<small>официальная</small></div></td>
-            <td>ESP32-S3</td>
-            <td>2×USB-C (UART + USB OTG), 8–16 МБ flash, PSRAM в части версий</td>
-            <td class="use">Камеры, дисплеи, USB-HID, звук, AI.</td>
-            <td class="price">900–1600 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble usb psram ai">
-            <td><div class="name">Seeed XIAO ESP32S3<small>и S3 SuperMini</small></div></td>
-            <td>ESP32-S3</td>
-            <td>Очень маленькая, USB-C, PSRAM 8 МБ, разъём для батареи (у XIAO)</td>
-            <td class="use">Носимые штуки, мини-часы, датчики.</td>
-            <td class="price">600–1600 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble ai">
-            <td><div class="name">ESP32-CAM<small>AI-Thinker</small></div></td>
-            <td>ESP32 + камера OV2640</td>
-            <td>OV2640, слот microSD, LED-вспышка, <b>нет USB</b> — нужен USB-UART адаптер</td>
-            <td class="use">Веб-камеры, видеонаблюдение, фото-ловушки. Любит стабильные 5 В и нормальный БП.</td>
-            <td class="price">400–700 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble usb psram ai">
-            <td><div class="name">ESP32-S3-CAM<small>и XIAO ESP32S3 Sense</small></div></td>
-            <td>ESP32-S3</td>
-            <td>Камера OV2640/OV5640, PSRAM 8 МБ, microSD, микрофон (у Sense)</td>
-            <td class="use">Камеры с распознаванием на борту, RTSP-стримеры.</td>
-            <td class="price">700–1600 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble usb psram ai">
-            <td><div class="name">M5Stack Core2 / StickC / Atom<small>готовая экосистема</small></div></td>
-            <td>ESP32 / ESP32-S3</td>
-            <td>Корпус, экран, кнопки, динамик, разъёмы Grove, аккумулятор</td>
-            <td class="use">Быстрый прототип без пайки и корпуса: панельки, игрушки, учебные проекты.</td>
-            <td class="price">1500–6000 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble usb psram ai">
-            <td><div class="name">LilyGO T-Display-S3<small>и AMOLED-версия</small></div></td>
-            <td>ESP32-S3</td>
-            <td>Цветной экран 1.9″ / AMOLED 1.14″, PSRAM, USB-C</td>
-            <td class="use">Мини-дашборды, часы, виджеты, панель управления.</td>
-            <td class="price">900–2000 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble">
-            <td><div class="name">LilyGO TTGO LoRa32 / T-Beam<small>LoRa + GPS у T-Beam</small></div></td>
-            <td>ESP32 + SX1276/SX1262</td>
-            <td>LoRa 868 МГц, OLED-экран; у T-Beam ещё GPS</td>
-            <td class="use">LoRa-датчики и трекеры, автономные сети (свой шлюз обязателен).</td>
-            <td class="price">1200–3500 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble usb psram ai">
-            <td><div class="name">Arduino Nano ESP32<small>официальная Arduino</small></div></td>
-            <td>ESP32-S3</td>
-            <td>Формат Nano, USB-C, Arduino IDE «из коробки»</td>
-            <td class="use">Тем, кто пришёл с Arduino и хочет Wi‑Fi/BLE без смены среды.</td>
-            <td class="price">1500–2500 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble psram">
-            <td><div class="name">Модули WROOM-32E / WROVER / MINI-1<small>для своей платы</small></div></td>
-            <td>SoC + flash + антенна</td>
-            <td>SMD-модули; WROVER — с PSRAM; <span class="mono">N16R8 = 16 МБ flash + 8 МБ PSRAM</span></td>
-            <td class="use">Серийные устройства и свои платы: паять на готовую основу.</td>
-            <td class="price">150–400 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi ble usb psram ai">
-            <td><div class="name">ESP32-S3-BOX-3<small>голосовой AI-кит</small></div></td>
-            <td>ESP32-S3</td>
-            <td>Корпус, экран, 2 микрофона, динамик, док-станция, Matter/Home Assistant</td>
-            <td class="use">Голосовые ассистенты, локальные LLM-агенты, умный дом.</td>
-            <td class="price">4000–6500 ₽</td>
-          </tr>
-          <tr data-row data-tags="wifi6 ble thread usb psram ai">
-            <td><div class="name">ESP32-P4-Function-EV-Board<small>официальная</small></div></td>
-            <td>ESP32-P4 + ESP32-C6 (радио)</td>
-            <td>MIPI-дисплей, MIPI-камера, Ethernet, USB HS, PSRAM 16 МБ</td>
-            <td class="use">Мультимедиа и HMI: экраны, камеры, видео.</td>
-            <td class="price">2000–3500 ₽</td>
-          </tr>
-        </tbody>
-      </table>
+    <p class="sec-sub">Чип сам по себе не подключишь — нужен модуль (чип + флешка + антенна) и отладочная плата (USB, кнопки, стабилизатор). Вот что встречается на Ozon и Ali. Цены — ориентир на декабрь 2026, плавают.</p>
+    <div class="grid" id="g-board">
+
+      <article class="card" data-tags="wifi ble">
+        <div class="card-top"><div><h3>ESP32 DevKitC</h3><div class="sub">38 pin · USB-C · клон DevKitC V4</div></div><span class="price">450–800 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑WROOM‑32E</dd></div>
+          <div><dt>на борту</dt><dd>USB‑C, USB‑UART (CH340/CP2102), кнопки EN и BOOT, LDO 5→3.3 В, 2 светодиода</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Старт №1: под неё написаны почти все уроки. Макетка, датчики, реле — всё на ней.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble">
+        <div class="card-top"><div><h3>ESP32 NodeMCU-32S</h3><div class="sub">30 pin · DevKit V1</div></div><span class="price">350–550 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑WROOM‑32</dd></div>
+          <div><dt>на борту</dt><dd>USB‑C или micro‑USB (зависит от лота), USB‑UART, кнопки</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>То же, но дешевле и на 8 пинов меньше. Норм для простых поделок.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble usb">
+        <div class="card-top"><div><h3>ESP32‑C3 SuperMini</h3><div class="sub">22 × 18 мм</div></div><span class="price">250–450 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑C3</dd></div>
+          <div><dt>на борту</dt><dd>USB‑C, керамическая антенна, 4 МБ flash, 2×8 пинов</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Крошка для BLE‑датчиков, лампочек, Matter‑выключателей. Дёшево и мелко.</p>
+      </article>
+
+      <article class="card" data-tags="wifi6 ble thread usb">
+        <div class="card-top"><div><h3>ESP32‑C6 DevKitC-1</h3><div class="sub">и SuperMini C6</div></div><span class="price">600–1100 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑C6</dd></div>
+          <div><dt>на борту</dt><dd>USB‑C, 4–8 МБ flash, гребёнки</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Умный дом на Thread/Zigbee/Matter: шлюзы, датчики, border router.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble usb psram ai">
+        <div class="card-top"><div><h3>ESP32‑S3‑DevKitC-1</h3><div class="sub">официальная</div></div><span class="price">900–1600 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑S3</dd></div>
+          <div><dt>на борту</dt><dd>2×USB‑C (UART + USB OTG), 8–16 МБ flash, PSRAM в части версий</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Камеры, дисплеи, USB‑HID, звук, AI.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble usb psram ai">
+        <div class="card-top"><div><h3>Seeed XIAO ESP32S3</h3><div class="sub">и S3 SuperMini</div></div><span class="price">600–1600 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑S3</dd></div>
+          <div><dt>на борту</dt><dd>Очень маленькая, USB‑C, PSRAM 8 МБ, разъём для батареи (у XIAO)</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Носимые штуки, мини‑часы, датчики.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble ai">
+        <div class="card-top"><div><h3>ESP32‑CAM</h3><div class="sub">AI‑Thinker</div></div><span class="price">400–700 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32 + камера OV2640</dd></div>
+          <div><dt>на борту</dt><dd>OV2640, слот microSD, LED‑вспышка, <b>нет USB</b> — нужен USB‑UART адаптер</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Веб‑камеры, видеонаблюдение, фото‑ловушки. Любит стабильные 5 В и нормальный БП.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble usb psram ai">
+        <div class="card-top"><div><h3>ESP32‑S3‑CAM</h3><div class="sub">и XIAO ESP32S3 Sense</div></div><span class="price">700–1600 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑S3</dd></div>
+          <div><dt>на борту</dt><dd>Камера OV2640/OV5640, PSRAM 8 МБ, microSD, микрофон (у Sense)</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Камеры с распознаванием на борту, RTSP‑стримеры.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble psram ai">
+        <div class="card-top"><div><h3>M5Stack Core2 / StickC / Atom</h3><div class="sub">готовая экосистема</div></div><span class="price">1500–6000 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32 / ESP32‑S3</dd></div>
+          <div><dt>на борту</dt><dd>Корпус, экран, кнопки, динамик, разъёмы Grove, аккумулятор</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Быстрый прототип без пайки и корпуса: панельки, игрушки, учебные проекты.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble usb psram ai">
+        <div class="card-top"><div><h3>LilyGO T‑Display‑S3</h3><div class="sub">и AMOLED‑версия</div></div><span class="price">900–2000 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑S3</dd></div>
+          <div><dt>на борту</dt><dd>Цветной экран 1.9″ / AMOLED 1.14″, PSRAM, USB‑C</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Мини‑дашборды, часы, виджеты, панель управления.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble">
+        <div class="card-top"><div><h3>LilyGO TTGO LoRa32 / T‑Beam</h3><div class="sub">LoRa + GPS у T‑Beam</div></div><span class="price">1200–3500 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32 + SX1276/SX1262</dd></div>
+          <div><dt>на борту</dt><dd>LoRa 868 МГц, OLED‑экран; у T‑Beam ещё GPS</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>LoRa‑датчики и трекеры, автономные сети (свой шлюз обязателен).</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble usb psram ai">
+        <div class="card-top"><div><h3>Arduino Nano ESP32</h3><div class="sub">официальная Arduino</div></div><span class="price">1500–2500 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑S3</dd></div>
+          <div><dt>на борту</dt><dd>Формат Nano, USB‑C, Arduino IDE «из коробки»</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Тем, кто пришёл с Arduino и хочет Wi‑Fi/BLE без смены среды.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble psram">
+        <div class="card-top"><div><h3>Модули WROOM-32E / WROVER / MINI-1</h3><div class="sub">для своей платы</div></div><span class="price">150–400 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>SoC + flash + антенна</dd></div>
+          <div><dt>на борту</dt><dd>SMD‑модули; WROVER — с PSRAM; <span class="mono">N16R8 = 16 МБ flash + 8 МБ PSRAM</span></dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Серийные устройства и свои платы: паять на готовую основу.</p>
+      </article>
+
+      <article class="card" data-tags="wifi ble usb psram ai">
+        <div class="card-top"><div><h3>ESP32‑S3‑BOX-3</h3><div class="sub">голосовой AI‑кит</div></div><span class="price">4000–6500 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑S3</dd></div>
+          <div><dt>на борту</dt><dd>Корпус, экран, 2 микрофона, динамик, док‑станция, Matter/Home Assistant</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Голосовые ассистенты, локальные LLM‑агенты, умный дом.</p>
+      </article>
+
+      <article class="card" data-tags="wifi6 ble thread usb psram ai">
+        <div class="card-top"><div><h3>ESP32‑P4‑Function‑EV-Board</h3><div class="sub">официальная</div></div><span class="price">2000–3500 ₽</span></div>
+        <dl class="specs">
+          <div><dt>чип</dt><dd>ESP32‑P4 + ESP32‑C6 (радио)</dd></div>
+          <div><dt>на борту</dt><dd>MIPI‑дисплей, MIPI‑камера, Ethernet, USB HS, PSRAM 16 МБ</dd></div>
+        </dl>
+        <p class="use"><span class="ul">для чего</span>Мультимедиа и HMI: экраны, камеры, видео.</p>
+      </article>
+
     </div>
+    <p class="empty" hidden>Ничего не нашлось. <button class="reset">Сбросить</button></p>
     <p class="src">Клоны на Ozon бывают с разными мостами (CH340/CP2102) и без припаянных гребёнок — смотри фото лота. Для первых шагов хватит DevKitC и пары датчиков.</p>
   </section>
 
+  <!-- ================= ЧТО ВЫБРАТЬ ================= -->
   <section id="pick">
     <div class="sec-head">
       <span class="sec-num">03</span>
@@ -454,22 +521,50 @@
     <div class="warn"><b>Не бери на старте:</b> ESP8266 — вчерашний день; ESP32-S2 — нишу занял S3; ESP32-H2/H4 как «единственный Wi‑Fi» — у них Wi‑Fi нет вообще; ESP32-E22 — это не плата, а радио-сопроцессор.</div>
   </section>
 
+  <!-- ================= СЛОВАРЬ ================= -->
   <section id="gloss">
     <div class="sec-head">
       <span class="sec-num">04</span>
       <h2>Словарь, чтобы не тонуть в названиях</h2>
     </div>
-    <dl class="gloss">
-      <div><dt>SoC → модуль → DevKit</dt><dd>Три уровня: чип (ESP32-S3), модуль (ESP32-S3-WROOM-1: чип + флеш + антенна), отладочная плата (DevKitC: + USB, кнопки, стабилизатор). В магазинах «платой» зовут DevKit.</dd></div>
-      <div><dt>Wi‑Fi 4 / 6 / 6E</dt><dd>Wi‑Fi 4 = 802.11n на 2.4 ГГц. Wi‑Fi 6 = 802.11ax (OFDMA, TWT): у C6 только 2.4 ГГц, у C5 — 2.4 и 5 ГГц. 6E добавляет 6 ГГц — только у E22.</dd></div>
-      <div><dt>BLE / Bluetooth Classic</dt><dd>BLE — энергоэффективный Bluetooth для датчиков и маячков. Classic (BR/EDR) — старые наушники и колонки; есть у классического ESP32 и S31, нет у S2, S3, C- и H-серии.</dd></div>
-      <div><dt>802.15.4 · Thread · Zigbee · Matter</dt><dd>Радиопротокол умного дома на 2.4 ГГц. Thread — низкопотребляющая mesh-сеть для Matter, Zigbee — старый зоопарк устройств. Thread border router соединяет их с Wi‑Fi (умеют C6, C5, S31).</dd></div>
-      <div><dt>PSRAM</dt><dd>Внешняя «оперативка» на 2–16 МБ: нужна для кадров камеры, экранов и нейросетей. В маркировке модуля: <span class="mono">R2/R8/R16</span> — МБ PSRAM, <span class="mono">N4/N8/N16</span> — МБ flash.</dd></div>
-      <div><dt>USB OTG / USB Serial-JTAG</dt><dd>OTG — плата может прикинуться клавиатурой, мышкой, флешкой (S2, S3, H4, P4, S31). Serial/JTAG — просто USB-порт для прошивки без UART-моста (C3, C5, C6, C61, H2). У классического ESP32 нет ни того, ни другого.</dd></div>
-      <div><dt>Deep sleep</dt><dd>Сон с потреблением единиц микроампер (C3 ~5 мкА), просыпается по таймеру или пину. На DevKit реальный ток сна больше из-за LDO и USB-моста — для батарейных проектов смотри на голый модуль или отключай периферию.</dd></div>
-      <div><dt>Xtensa или RISC‑V</dt><dd>Xtensa LX6/LX7 — ядра классического ESP32, S2 и S3. RISC‑V — открытая архитектура во всех новых: C2/C3/C5/C6/C61/H2/H4/P4/S31.</dd></div>
-      <div><dt>Суффиксы модулей</dt><dd><span class="mono">-U</span> — разъём U.FL под внешнюю антенну; <span class="mono">SOLO</span> — одноядерный; <span class="mono">MINI</span> — маленький корпус; <span class="mono">WROVER</span> — с PSRAM; <span class="mono">PICO</span> — система в корпусе.</dd></div>
-    </dl>
+    <div class="acc">
+      <details>
+        <summary>SoC → модуль → DevKit</summary>
+        <div class="body">Три уровня: чип (ESP32-S3), модуль (ESP32-S3-WROOM-1: чип + флеш + антенна), отладочная плата (DevKitC: + USB, кнопки, стабилизатор). В магазинах «платой» зовут DevKit.</div>
+      </details>
+      <details>
+        <summary>Wi‑Fi 4 / 6 / 6E</summary>
+        <div class="body">Wi‑Fi 4 = 802.11n на 2.4 ГГц. Wi‑Fi 6 = 802.11ax (OFDMA, TWT): у C6 только 2.4 ГГц, у C5 — 2.4 и 5 ГГц. 6E добавляет 6 ГГц — только у E22.</div>
+      </details>
+      <details>
+        <summary>BLE / Bluetooth Classic</summary>
+        <div class="body">BLE — энергоэффективный Bluetooth для датчиков и маячков. Classic (BR/EDR) — старые наушники и колонки; есть у классического ESP32 и S31, нет у S2, S3, C- и H-серии.</div>
+      </details>
+      <details>
+        <summary>802.15.4 · Thread · Zigbee · Matter</summary>
+        <div class="body">Радиопротокол умного дома на 2.4 ГГц. Thread — низкопотребляющая mesh-сеть для Matter, Zigbee — старый зоопарк устройств. Thread border router соединяет их с Wi‑Fi (умеют C6, C5, S31).</div>
+      </details>
+      <details>
+        <summary>PSRAM</summary>
+        <div class="body">Внешняя «оперативка» на 2–16 МБ: нужна для кадров камеры, экранов и нейросетей. В маркировке модуля: <span class="mono">R2/R8/R16</span> — МБ PSRAM, <span class="mono">N4/N8/N16</span> — МБ flash.</div>
+      </details>
+      <details>
+        <summary>USB OTG / USB Serial-JTAG</summary>
+        <div class="body">OTG — плата может прикинуться клавиатурой, мышкой, флешкой (S2, S3, H4, P4, S31). Serial/JTAG — просто USB-порт для прошивки без UART-моста (C3, C5, C6, C61, H2). У классического ESP32 нет ни того, ни другого.</div>
+      </details>
+      <details>
+        <summary>Deep sleep</summary>
+        <div class="body">Сон с потреблением единиц микроампер (C3 ~5 мкА), просыпается по таймеру или пину. На DevKit реальный ток сна больше из-за LDO и USB-моста — для батарейных проектов смотри на голый модуль или отключай периферию.</div>
+      </details>
+      <details>
+        <summary>Xtensa или RISC‑V</summary>
+        <div class="body">Xtensa LX6/LX7 — ядра классического ESP32, S2 и S3. RISC‑V — открытая архитектура во всех новых: C2/C3/C5/C6/C61/H2/H4/P4/S31.</div>
+      </details>
+      <details>
+        <summary>Суффиксы модулей</summary>
+        <div class="body"><span class="mono">-U</span> — разъём U.FL под внешнюю антенну; <span class="mono">SOLO</span> — одноядерный; <span class="mono">MINI</span> — маленький корпус; <span class="mono">WROVER</span> — с PSRAM; <span class="mono">PICO</span> — система в корпусе.</div>
+      </details>
+    </div>
     <p class="src">Источники: <a href="https://www.espressif.com/en/products/socs" target="_blank" rel="noopener">Espressif — SoCs</a>, <a href="https://www.espressif.com/en/products/modules" target="_blank" rel="noopener">Modules</a>, <a href="https://en.wikipedia.org/wiki/ESP32" target="_blank" rel="noopener">Wikipedia — ESP32</a>, анонсы Espressif по S31 (март 2026), H4 (апрель 2024), E22 (январь 2026). Данные на декабрь 2026; цены — ориентир для Ozon/Ali.</p>
   </section>
 
@@ -481,42 +576,62 @@
   </div>
 </footer>
 
+<a id="up" href="#top" aria-label="наверх">↑</a>
+
 <script>
 (function(){
   var q = document.getElementById('q');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  var rows = Array.prototype.slice.call(document.querySelectorAll('tr[data-row]'));
-  var socRows = Array.prototype.slice.call(document.querySelectorAll('#t-soc tr[data-row]'));
-  var boardRows = Array.prototype.slice.call(document.querySelectorAll('#t-board tr[data-row]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var grids = Array.prototype.slice.call(document.querySelectorAll('.grid'));
   var stat = document.getElementById('stat');
   var tag = 'all';
 
   function apply(){
     var s = q.value.trim().toLowerCase();
-    var visible = 0;
-    rows.forEach(function(r){
-      var txt = r.textContent.toLowerCase();
-      var txtOk = !s || txt.indexOf(s) !== -1;
-      var tags = (r.getAttribute('data-tags') || '').split(' ');
+    var shown = 0;
+    cards.forEach(function(c){
+      var txtOk = !s || c.textContent.toLowerCase().indexOf(s) !== -1;
+      var tags = (c.getAttribute('data-tags') || '').split(' ');
       var tagOk = (tag === 'all') || tags.indexOf(tag) !== -1;
       var show = txtOk && tagOk;
-      r.style.display = show ? '' : 'none';
-      if (show) visible++;
+      c.hidden = !show;
+      if (show) shown++;
     });
-    var nSoc = socRows.filter(function(r){ return r.style.display !== 'none'; }).length;
-    var nBoard = boardRows.filter(function(r){ return r.style.display !== 'none'; }).length;
-    stat.textContent = 'чипы: ' + nSoc + ' / ' + socRows.length + ' · платы: ' + nBoard + ' / ' + boardRows.length;
+    grids.forEach(function(g){
+      var vis = g.querySelectorAll('.card:not([hidden])').length;
+      var msg = g.nextElementSibling;
+      g.hidden = (vis === 0);
+      if (msg && msg.classList.contains('empty')) msg.hidden = (vis !== 0);
+    });
+    stat.textContent = shown + ' из ' + cards.length;
+  }
+
+  function setTag(t){
+    tag = t;
+    chips.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-tag') === t); });
+    apply();
   }
 
   chips.forEach(function(c){
-    c.addEventListener('click', function(){
-      chips.forEach(function(x){ x.classList.remove('on'); });
-      c.classList.add('on');
-      tag = c.getAttribute('data-tag');
-      apply();
-    });
+    c.addEventListener('click', function(){ setTag(c.getAttribute('data-tag')); });
   });
   q.addEventListener('input', apply);
+  Array.prototype.slice.call(document.querySelectorAll('.reset')).forEach(function(b){
+    b.addEventListener('click', function(){ q.value = ''; setTag('all'); });
+  });
+
+  var up = document.getElementById('up');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      up.classList.toggle('show', window.scrollY > 700);
+      ticking = false;
+    });
+  }, {passive:true});
+
   apply();
 })();
 </script>
