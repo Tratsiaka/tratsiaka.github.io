@@ -231,24 +231,26 @@ opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;text-decoration:
 <p>Форк <code>Tratsiaka/hermes-agent</code>, ветка <code>karolina</code>, тег v1.1.2 в клоне, разбор релизов и уробороса, этот план.</p></div>
 </article>
 
-<article class="card wide stage">
+<article class="card wide stage done">
 <div class="n">1</div>
-<div><h3>Апгрейд v1.0.4 → v1.1.2 <span class="pill v">30–60 мин</span></h3>
+<div><h3>Апгрейд v1.0.4 → v1.1.2 <span class="pill ok">сделано</span></h3>
 <p>Бэкап → проверить lock → <code>hermes update</code> → <code>hermes doctor</code> → проверить версию, гейтвей, память, /loop, Telegram. Откат — тег v1.0.4. После апгрейда перевыставить новые дефолты под себя (см. 07).</p>
 <p class="gate"><b>Гейт:</b> <code>hermes --version</code> = v1.1.2, бот отвечает, память и /loop на месте.</p></div>
 </article>
 
 <article class="card wide stage">
 <div class="n">2</div>
-<div><h3>Диета <span class="pill v">замер → правка</span></h3>
+<div><h3>Диета <span class="pill v">идёт · 548 → 493 МиБ</span></h3>
 <p>Сначала замер: RSS, время старта, латентность ответа. Потом выключить лишние платформы и тулсеты, посмотреть, что жрёт. Цель — 588 → ≤300 МБ RSS.</p>
+<p class="sof">Сделано: 4 плагина выкл., <code>memory_high_mb: 300</code>, <code>dashboard_warmup: false</code>, <code>room_link: false</code>, ленивые импорты (1610 → 914 мод., 17.0 → 7.4 с). Цель ≤300 МБ пока не взята.</p>
 <p class="gate"><b>Гейт:</b> цифры до/после и живой бот. Без цифр правка не считается.</p></div>
 </article>
 
-<article class="card wide stage">
+<article class="card wide stage done">
 <div class="n">3</div>
-<div><h3>Эволюция под ревью <span class="pill v">уроборос-слой</span></h3>
+<div><h3>Эволюция под ревью <span class="pill ok">сделано</span></h3>
 <p><code>CONSTITUTION.md</code> в форке. Цикл <code>evolution/&lt;id&gt;</code>: патч → pytest → ревью отдельной сессией → PR в форке → merge. Первый кандидат — правка из этапа 2.</p>
+<p class="sof">Первый цикл закрыт: <a href="https://github.com/Tratsiaka/hermes-agent/pull/1">PR #1</a> — 9 коммитов + <code>CONSTITUTION.md</code>, 136 passed, merge <code>c9de784331</code>.</p>
 <p class="gate"><b>Гейт:</b> один пройденный цикл с историей коммитов и ревью.</p></div>
 </article>
 
