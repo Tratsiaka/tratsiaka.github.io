@@ -222,7 +222,7 @@ opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;text-decoration:
 <!-- ===== 05 ЭТАПЫ ===== -->
 <section id="plan">
 <div class="sec-head"><span class="sec-num">05</span><h2>План по этапам</h2></div>
-<p class="sof">Порядок предложения: 1 → 2 → 3 → 4 → 5 → 6. Каждый этап — с гейтом, который нельзя обойти.</p>
+<p class="sof">Порядок: 1 → 2 → 3 → 4 → 5; этап 6 «Голос» снят 01.01.2027. Каждый этап — с гейтом, который нельзя обойти.</p>
 <div class="grid">
 
 <article class="card wide stage done">
@@ -272,9 +272,9 @@ opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;text-decoration:
 
 <article class="card wide stage">
 <div class="n">6</div>
-<div><h3>Голос <span class="pill warn">потом</span></h3>
-<p>Локальный TTS на aarch64 (piper / silero) → нормальные голосовые в Telegram → сценарий «в машине». STT уже есть: tinyasr. Не сейчас.</p>
-<p class="gate"><b>Гейт:</b> голосовое собирается локально, без внешних API.</p></div>
+<div><h3>Голос <span class="pill warn">убрано</span></h3>
+<p>Локальный TTS на aarch64 (piper / silero) → нормальные голосовые в Telegram → сценарий «в машине». STT уже есть: tinyasr.</p>
+<p class="sof">Снят с плана 01.01.2027 по слову Артёма: «Голос пока убираем». STT (tinyasr) остаётся как есть; вернёмся, если понадобится.</p></div>
 </article>
 
 </div>
@@ -284,10 +284,10 @@ opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;text-decoration:
 <section id="asks">
 <div class="sec-head"><span class="sec-num">06</span><h2>Нужно от тебя</h2></div>
 <div class="grid">
-<article class="card"><h3>1 · Одна команда</h3><p><code>gh auth refresh -s workflow</code> — 20 секунд. Без неё ветку от тега v1.1.2 GitHub не создаёт (только от main, как сейчас).</p></article>
-<article class="card"><h3>2 · «Го» на этап 1</h3><p>Апгрейд до v1.1.2. Скажешь — сделаю в тот же день, с бэкапом и откатом.</p></article>
-<article class="card"><h3>3 · База ветки</h3><p>main (как сейчас) или v1.1.2 (после scope)? Мой голос — за v1.1.2: стабильный тег.</p></article>
-<article class="card"><h3>4 · Порядок этапов</h3><p>Согласен с 1 → 2 → 3 → 4 → 5 → 6? Или что-то поменять местами?</p></article>
+<article class="card"><h3>Сейчас — ничего</h3><p>Всё, что было нужно: апгрейд до v1.1.2 — сделан (ветка <code>karolina</code> на базе v1.1.2), база ветки — v1.1.2, порядок этапов — принят. Этап 6 «Голос» снят 01.01.2027.</p></article>
+<article class="card"><h3>Гейт 08.01</h3><p>Неделя без ложных пингов по <code>/loop</code>. Провал → правим правило, а не ждём ещё неделю.</p></article>
+<article class="card"><h3>Диета ≤300 МБ</h3><p>RSS 488 МБ (HWM 526) при цели ≤300. Цель не взята — следующий заход по этапу 2.</p></article>
+<article class="card"><h3>Одно слово — и готово</h3><p>Ветку от тега v1.1.2 GitHub даст только после <code>gh auth refresh -s workflow</code> (сейчас ветка живёт на v1.1.2-базе ребейзом). Нужно — скажешь.</p></article>
 </div>
 </section>
 
