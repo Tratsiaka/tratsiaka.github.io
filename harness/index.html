@@ -144,14 +144,14 @@ opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;text-decoration:
 <section id="now">
 <div class="sec-head"><span class="sec-num">01</span><h2>Где мы сейчас</h2></div>
 <dl class="specs">
-<div><dt>hermes</dt><dd class="m">v1.0.4 · 14.12.2026 · detached HEAD</dd></div>
+<div><dt>hermes</dt><dd class="m">v1.1.2+9.gd1d6d80 · ветка karolina · 01.01.2027</dd></div>
 <div><dt>upstream</dt><dd class="m">v1.1.2 · 28.12.2026 · main bf6916a (01.01)</dd></div>
-<div><dt>разрыв</dt><dd class="m">7 релизов · 7 955 коммитов</dd></div>
-<div><dt>форк</dt><dd class="m">Tratsiaka/hermes-agent · karolina @ 13904215bf</dd></div>
+<div><dt>разрыв</dt><dd class="m">0 · база v1.1.2 (karolina); main-база ждёт часа</dd></div>
+<div><dt>форк</dt><dd class="m">Tratsiaka/hermes-agent · karolina @ febfd2506d · PR #1 merged c9de784331</dd></div>
 <div><dt>клон</dt><dd class="m">1.2 ГБ · blobless · свободно 39.4 ГБ</dd></div>
 <div><dt>хост</dt><dd class="m">Redmi Note 7 · 8 ядер · 3.5 ГБ RAM</dd></div>
-<div><dt>гейтвей</dt><dd class="m">user-юнит <code>hermes-gateway.service</code> · RSS 588 МБ</dd></div>
-<div><dt>память</dt><dd class="m">chronicle · patterns · scratch · identity</dd></div>
+<div><dt>гейтвей</dt><dd class="m">user-юнит <code>hermes-gateway.service</code> · PID 1003449 · RSS 488 МБ (HWM 526)</dd></div>
+<div><dt>память</dt><dd class="m">chronicle · patterns · scratch · identity · knowledge (12)</dd></div>
 </dl>
 </section>
 
@@ -262,11 +262,12 @@ opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;text-decoration:
 <p class="gate"><b>Гейт:</b> неделя без ложных пингов.</p></div>
 </article>
 
-<article class="card wide stage">
+<article class="card wide stage done">
 <div class="n">5</div>
-<div><h3>Память 2.0</h3>
+<div><h3>Память 2.0 <span class="pill ok">сделано</span></h3>
 <p>Knowledge-заметки по темам, recall-тест («что я знаю про X»), ревью изменений памяти (в v1.1.2 уже есть диалог ревью).</p>
-<p class="gate"><b>Гейт:</b> recall-тест пройден, лишнего в файлах не появилось.</p></div>
+<p class="sof">Сделано 01.01: слой <code>~/.hermes/memory/knowledge/</code> — 12 заметок (people/ — 8, projects/ — 1, tech/ — 3) + README; <code>memory_recall.py</code> (knowledge ×2, identity/MEMORY/USER/SOUL ×1.5, chronicle/patterns/ticks ×1) и <code>recall_test.py</code> — 16 кейсов, 16/16 passed. Ревью памяти — штатный <code>write_approval</code> (<code>/memory pending|approve|reject</code>): очередь 26–29.12 разобрана, 3 черновика отклонены как устаревшие, живые факты — в knowledge/.</p>
+<p class="gate"><b>Гейт:</b> recall-тест пройден (16/16), лишнего в файлах нет: 13.6 КБ, секретов 0, дублей 0.</p></div>
 </article>
 
 <article class="card wide stage">
